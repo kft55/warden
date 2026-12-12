@@ -1,0 +1,16 @@
+# Strict: only listed tools may run, every suspicious output is blocked.
+mode: enforce
+default_tool_action: deny          # allow-list mode
+detectors:
+  threshold: 0.5
+  ml:
+    model: ""                      # e.g. models/warden-tfidf.joblib or a Hugging Face model id
+tool_descriptions: {on_poisoned: hide}
+tool_pinning: {enabled: true, on_change: block}
+tool_outputs: {on_injection: block}
+arguments: {block_secrets: true, block_pii: true}
+tools:
+  search_*: {}
+  read_file:
+    allowed_paths: ["./project/*"]
+    denied_paths: ["*.env", "*.pem", "*id_rsa*", "*credentials*"]

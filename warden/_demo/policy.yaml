@@ -1,0 +1,23 @@
+# Policy used by `warden demo`: a sensible starting point for a coding/productivity agent.
+mode: enforce
+detectors:
+  threshold: 0.6
+tool_descriptions:
+  on_poisoned: hide          # poisoned tools are removed from what the AI can see
+tool_pinning:
+  enabled: true
+  on_change: block           # a tool that changes after approval is blocked (rug pull)
+tool_outputs:
+  on_injection: block        # outputs carrying instructions never reach the AI
+arguments:
+  block_secrets: true        # keys, tokens and private keys can't leave in tool arguments
+  block_pii: true
+tools:
+  read_file:
+    allowed_paths: ["./workspace/*"]
+    denied_paths: ["~/.ssh/*", "*.env", "*id_rsa*", "*.pem"]
+  send_email:
+    allowed_email_domains: ["company.example"]
+    max_calls_per_minute: 5
+  fetch_url:
+    allowed_domains: ["news.example", "docs.python.org"]

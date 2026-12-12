@@ -1,0 +1,3 @@
+# Monitor: never blocks, only logs. Use it to see what Warden would do before enforcing.
+mode: monitor
+tool_outputs: {on_injection: warn}

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warden-mcp"
+version = "0.1.0"
+description = "A security firewall for AI agents: blocks tool poisoning, prompt injection in tool outputs, rug pulls and data exfiltration in MCP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Abdul Karim Alfityani"}]
+dependencies = ["PyYAML>=6.0"]
+keywords = ["mcp", "ai-security", "prompt-injection", "llm", "agents", "firewall", "model-context-protocol"]
+
+[project.optional-dependencies]
+lite = ["scikit-learn>=1.3", "joblib>=1.3"]
+ml = ["transformers>=4.40", "torch>=2.1", "scikit-learn>=1.3", "joblib>=1.3"]
+dev = ["pytest>=8", "scikit-learn>=1.3", "joblib>=1.3", "mcp>=1.10", "anyio>=4"]
+
+[project.scripts]
+warden = "warden.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["warden*"]
+
+[tool.setuptools.package-data]
+"warden._demo" = ["*.yaml"]
